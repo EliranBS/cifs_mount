@@ -183,6 +183,24 @@ mountpoint /mnt/windows_share && echo "Mounted"
 
 ---
 
+## Report a mount failure
+
+Use this short template instead of attaching a log or service configuration.
+
+```text
+Mode (continuous or --once) and whether --dry-run was set:
+Approximate time and time zone:
+Already mounted before the check (yes, no or unknown):
+Observed result or short redacted error:
+Exit status, if the script exited:
+```
+
+Replace hostnames, share names, usernames and local paths with placeholders.
+Omit credentials, the credentials file and the full mount options. A dry run
+can describe a command without confirming that the share is reachable.
+
+---
+
 ## Notes and limitations
 
 - This script assumes `sudo` can execute mount operations for the running user (or it is run as root).
