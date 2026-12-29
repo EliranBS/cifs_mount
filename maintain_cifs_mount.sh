@@ -136,6 +136,7 @@ parse_args() {
 }
 
 main_loop() {
+    local mount_status
     while true; do
         if is_mounted; then
             log_msg "Share already mounted at ${MOUNT_POINT}."
@@ -147,13 +148,17 @@ main_loop() {
         fi
 
         if mount_share; then
-            log_msg "Mount succeeded."
+            mount_status=0
+            if [[ "${DRY_RUN}" != true ]]; then
+                log_msg "Mount succeeded."
+            fi
         else
+            mount_status=$?
             log_msg "ERROR: Mount failed."
         fi
 
         if [[ "${RUN_ONCE}" == true ]]; then
-            return 0
+            return "${mount_status}"
         fi
 
         sleep "${CHECK_INTERVAL}"
